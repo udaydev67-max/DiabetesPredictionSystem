@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Diabetes Prediction System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Animated Background -->
+<div class="background"></div>
+
+<!-- Main Container -->
+
+<div class="dashboard">
+
+    <!-- Header -->
+
+   <header>
+
+    <div class="header-top">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <div>
+
+                <h1>AI Diabetes Prediction System</h1>
+
+                <p>Predict diabetes using Machine Learning</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            AI Online
+
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h3>Accuracy</h3>
+
+           <p>{{ model_accuracy }}%</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <h3>Algorithm</h3>
+
+            <p>Random Forest</p>
+
+        </div>
+
+       <div class="stat-card">
+
+    <i class="fa-solid fa-database"></i>
+
+    <h3>Dataset</h3>
+
+    <p>{{ dataset_records }} Records</p>
+
+</div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-heart-circle-check"></i>
+
+            <h3>Prediction</h3>
+
+            <p>Real-Time</p>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <!-- Dashboard Body -->
+
+    <div class="dashboard-body">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <h2>
+                <i class="fa-solid fa-user-doctor"></i>
+                Patient Information
+            </h2>
+
+            <form action="/predict" method="POST">
+
+                <div class="input-box" >
+
+                    <label>
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Patient Name
+
+                    </label>
+
+                    <input
+                    type="text"
+                    name="PatientName"
+                    placeholder="Enter Patient Name"
+                    required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-venus-mars"></i>
+
+                        Gender
+
+                    </label>
+
+                   <select id="gender" name="Gender" required>
+
+    <option value="Male">Male</option>
+
+    <option value="Female">Female</option>
+
+</select>
+
+                </div>
+
+                <div class="input-box" id="pregnancyBox">
+
+                    <label>
+
+                        <i class="fa-solid fa-baby"></i>
+
+                        Pregnancies
+
+                    </label>
+
+                    <input
+                     type="number"
+                     id="pregnancies"
+                     name="Pregnancies"
+                     min="0"
+                     max="20"
+                     step="1"
+                     placeholder="0 - 20"
+                     required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-droplet"></i>
+
+                        Glucose
+
+                    </label>
+
+                    <input
+                     type="number"
+                     name="Glucose"
+                     min="0"
+                      max="300"
+                     placeholder="0 - 300 mg/dL"
+                     required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        Blood Pressure
+
+                    </label>
+
+                    <input
+                      type="number"
+                       name="BloodPressure"
+                         min="40"
+                          max="200"
+                            placeholder="40 - 200 mmHg"
+                              required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-ruler"></i>
+
+                        Skin Thickness
+
+                    </label>
+
+                   <input
+                    type="number"
+                       name="SkinThickness"
+                        min="0"
+                             max="100"
+                                   placeholder="0 - 100 mm"
+                                required>
+
+                </div>
+                                <div class="input-box">
+
+                    <label>
+                        <i class="fa-solid fa-syringe"></i>
+                        Insulin
+                    </label>
+
+                    <input
+                      type="number"
+                        name="Insulin"
+                            min="0"
+                           max="900"
+                          placeholder="0 - 900"
+                             required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+                        <i class="fa-solid fa-weight-scale"></i>
+                        BMI
+                    </label>
+
+                    <input
+                    type="number"
+                     step="0.1"
+                     name="BMI"
+                    min="10"
+                 max="70"
+                 placeholder="10 - 70"
+                  required>
+             </div>
+
+                <div class="input-box">
+
+                    <label>
+                        <i class="fa-solid fa-dna"></i>
+                        Diabetes Pedigree Function
+                    </label>
+
+                    <input
+                     type="number"
+                     step="0.001"
+                      name="DiabetesPedigreeFunction"
+                     min="0"
+                        max="3"
+                         placeholder="0.000 - 3.000"
+                        required>
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+                        <i class="fa-solid fa-cake-candles"></i>
+                        Age
+                    </label>
+
+                    <input
+                          type="number"
+                               name="Age"
+                                    min="1"
+                                     max="120"
+                                     placeholder="1 - 120"
+                                     required>
+                </div>
+
+               <button type="submit" class="predict-btn" id="predictBtn">
+
+    <i class="fa-solid fa-microchip"></i>
+
+    Predict Diabetes
+
+</button>
+<a href="/download">
+
+    <button type="button" class="download-btn">
+
+        <i class="fa-solid fa-file-pdf"></i>
+
+        Download Report
+
+    </button>
+
+</a>
+            </form>
+            <div class="loading-container" id="loadingContainer">
+
+    <div class="loader"></div>
+
+    <h3>🤖 AI is analyzing patient data...</h3>
+
+    <p>Please wait while the model predicts diabetes risk.</p>
+
+</div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <h2>
+
+                <i class="fa-solid fa-robot"></i>
+
+                AI Prediction Dashboard
+
+            </h2>
+
+            <div class="card">
+
+                <h3>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Patient
+
+                </h3>
+
+                <p>
+
+                    {{ patient_name if patient_name else "Waiting for input..." }}
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                    Prediction
+
+                </h3>
+
+               <p class="prediction-text">
+
+                    {{ prediction if prediction else "No prediction yet" }}
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Confidence
+
+                </h3>
+
+                <p>
+
+                    {% if confidence %}
+
+                    {{ confidence }} %
+
+                    {% else %}
+
+                    --
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+
+                    <i class="fa-solid fa-notes-medical"></i>
+
+                    Recommendation
+
+                </h3>
+
+                <p class="recommendation-text">
+    {{ advice|safe if advice else "Health recommendations will appear here." }}
+</p>
+
+            </div>
+
+            <!-- ECG Animation -->
+
+           <div class="ecg">
+
+    <svg class="ecg-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+
+        <polyline
+            class="ecg-line"
+            points="
+            0,50
+            80,50
+            100,50
+            120,50
+            135,50
+            145,20
+            155,80
+            165,50
+            180,50
+            250,50
+            270,50
+            290,50
+            305,15
+            315,85
+            325,50
+            340,50
+            420,50
+            440,50
+            455,50
+            470,20
+            480,80
+            490,50
+            505,50
+            580,50
+            600,50
+            615,15
+            625,85
+            635,50
+            650,50
+            730,50
+            750,50
+            765,20
+            775,80
+            785,50
+            800,50
+            880,50
+            900,50
+            915,15
+            925,85
+            935,50
+            950,50
+            1000,50
+            "
+        />
+
+    </svg>
+
+</div>
+        </div>
+
+    </div>
+    </div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
